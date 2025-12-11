@@ -1,5 +1,20 @@
+import json
+import os
 
+FILE_NAME = "tasks.json"
 tasks = []
+
+def load_tasks():
+    global tasks
+    if os.path.exists(FILE_NAME):
+        with open(FILE_NAME, "r", encoding="utf-8") as f:
+            tasks = json.load(f)
+    else:
+        tasks = []
+
+def save_tasks():
+    with open(FILE_NAME, "w", encoding="utf-8") as f:
+        json.dump(tasks, f, ensure_ascii=False, indent=4)
 
 def show_tasks():
     if not tasks:
@@ -11,16 +26,19 @@ def show_tasks():
 
 def add_task(task):
     tasks.append(task)
+    save_tasks()
     print(f"'{task}' eklendi.")
 
 def remove_task(index):
     try:
         removed = tasks.pop(index - 1)
+        save_tasks()
         print(f"'{removed}' silindi.")
     except IndexError:
         print("Geçersiz numara.")
 
 def main():
+    load_tasks()
     while True:
         print("\nSeçenekler: [1] Göster [2] Ekle [3] Sil [4] Çıkış")
         choice = input("Seçimin: ")
@@ -43,5 +61,4 @@ def main():
 if __name__ == "__main__":
     main()
 
- 
 
